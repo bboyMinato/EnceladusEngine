@@ -23,6 +23,9 @@ namespace Enceladus
 		
 		std::expected<bool, std::string> Initialize(SDL_Window* window);
 		bool RenderFrame(const Texture& texture, std::string* errorMessage);
+
+		void BeginFrame();
+		void EndFrame();
 		
 	private:
 		friend class AssetManager;

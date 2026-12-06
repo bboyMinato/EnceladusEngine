@@ -54,6 +54,8 @@ namespace Enceladus
 			return std::unexpected(error);
 		}
 
+		m_assetManager = std::make_unique<AssetManager>(*m_renderer);
+        
         return std::expected<bool, std::string>(true);
     }
 
@@ -75,6 +77,14 @@ namespace Enceladus
 					isRunning = false;
 				}
             }
+
+			// TODO: Calculate delta time and update your game logic here
+
+			m_renderer->BeginFrame();
+
+			// TODO Render your scene here
+
+			m_renderer->EndFrame();
         }
 
         return std::expected<void, std::string>();
@@ -82,6 +92,7 @@ namespace Enceladus
 
     void Application::Shutdown()
     {
+		m_assetManager.reset();
 		m_renderer.reset();
 
 		SDL_DestroyWindow(m_window);

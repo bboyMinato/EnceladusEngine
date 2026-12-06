@@ -63,6 +63,17 @@ namespace Enceladus
 		return true;
 	}
 
+	void Renderer::BeginFrame()
+	{
+		SDL_SetRenderDrawColor(m_renderer, 25, 25, 35, 255);
+		SDL_RenderClear(m_renderer);
+	}
+
+	void Renderer::EndFrame()
+	{
+		SDL_RenderPresent(m_renderer);
+	}
+
 	std::expected<std::unique_ptr<Texture>, std::string> Renderer::LoadTexture(const std::string& filePath)
 	{
 		if (!m_renderer)

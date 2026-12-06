@@ -7,6 +7,7 @@
     <File Path="vcpkg.json" />
   </Folder>
   <Project Path="Application/Application.vcxproj" Id="3df4abb6-9c39-4f7c-977b-f53a73214f6c" />
+  <Project Path="Assets/Assets.vcxproj" Id="8edc7b89-7f8b-4867-be1e-8923ad0ba23d" />
   <Project Path="Audio/Audio.vcxproj" Id="88597222-ecb4-493f-b97a-01cf968fc457" />
   <Project Path="Core/Core.vcxproj" Id="0fe82746-d4c5-4a16-b271-4c64582544d5" />
   <Project Path="Editor/Editor.vcxproj" Id="dcc62192-70db-4bb0-8e51-8f2c9991436f" />

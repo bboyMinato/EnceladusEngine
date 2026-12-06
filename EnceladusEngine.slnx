@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="vcpkg.json" />
+  </Folder>
+  <Project Path="Application/Application.vcxproj" Id="3df4abb6-9c39-4f7c-977b-f53a73214f6c" />
+  <Project Path="Audio/Audio.vcxproj" Id="88597222-ecb4-493f-b97a-01cf968fc457" />
+  <Project Path="Core/Core.vcxproj" Id="0fe82746-d4c5-4a16-b271-4c64582544d5" />
+  <Project Path="Editor/Editor.vcxproj" Id="dcc62192-70db-4bb0-8e51-8f2c9991436f" />
+  <Project Path="Game/Game.vcxproj" Id="1728fe56-7171-44be-8907-8199d8b77a9c" />
+  <Project Path="Renderer/Renderer.vcxproj" Id="ebdaf3c5-57a2-4e4f-955f-e0a9e074f2f1" />
+  <Project Path="Runtime/Runtime.vcxproj" Id="032df3a7-ce7e-4a1e-b82d-adf22c5576b3" />
+  <Project Path="Tests/Tests.vcxproj" Id="b2680d6b-47d8-4ce4-8c89-269e134f3f3f" />
+</Solution>

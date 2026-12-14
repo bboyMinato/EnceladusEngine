@@ -12,6 +12,7 @@ namespace Enceladus
 	class Renderer;
 	class AssetManager;
 	class Texture;
+	class Game;
 
 	class Application
 	{
@@ -32,6 +33,7 @@ namespace Enceladus
 		SDL_Window* m_window{ nullptr };
 		std::unique_ptr<Renderer> m_renderer;
 		std::unique_ptr<AssetManager> m_assetManager;
+		std::unique_ptr<Game> m_game;
 		WindowSettings m_windowSettings;
 
 		bool m_isSDLInitialized{ false };

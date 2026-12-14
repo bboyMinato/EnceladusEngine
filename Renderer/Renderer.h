@@ -21,8 +21,10 @@ namespace Enceladus
 		Renderer(const Renderer&) = delete;
 		Renderer& operator=(const Renderer&) = delete;
 		
-		std::expected<bool, std::string> Initialize(SDL_Window* window);
-		bool RenderFrame(const Texture& texture, std::string* errorMessage);
+		std::expected<bool, std::string> Initialize(SDL_Window* window, int virtualWidth, int virtualHeight);
+		void RenderTexture(const Texture& texture, float x, float y);
+		void RenderTexture(const Texture& texture, float x, float y, float width, float height);
+		void RenderTextureCover(const Texture& texture, float x, float y, float width, float height);
 
 		void BeginFrame();
 		void EndFrame();

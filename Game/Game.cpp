@@ -3,8 +3,34 @@
 
 #include "pch.h"
 #include "framework.h"
+#include "Game.h"
+#include "Renderer.h"
+#include "AssetManager.h"
 
-// TODO: This is an example of a library function
-void fnGame()
+namespace Enceladus
 {
+	Game::~Game()
+	{
+	}
+
+	std::expected<void, std::string> Game::Initialize(AssetManager& assetManager)
+	{
+		auto textureResult = assetManager.LoadTexture("enceladus_background", "Resources/backgrounds/test_background.jpg");
+		if (!textureResult)
+		{
+			return std::unexpected(textureResult.error());
+		}
+
+		m_texture = *textureResult;
+
+		return {};
+	}
+
+	void Game::Render(Renderer& renderer)
+	{
+		if (m_texture)
+		{
+			renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, 1920.0f, 1080.0f);
+		}
+	}
 }

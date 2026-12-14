@@ -15,57 +15,77 @@ namespace Enceladus
 		}
 	}
 
-	std::expected<bool, std::string> Renderer::Initialize(SDL_Window* window)
+	std::expected<bool, std::string> Renderer::Initialize(SDL_Window* window, int virtualWidth, int virtualHeight)
 	{
 		if (m_renderer)
 		{
 			return std::unexpected("Renderer is already initialized.");
 		}
 
-		m_renderer = SDL_CreateRenderer(window, nullptr);
+		if (virtualWidth <= 0 || virtualHeight <= 0)
+		{
+			return std::unexpected("Virtual dimensions must be positive.");
+		}
 
+		m_renderer = SDL_CreateRenderer(window, nullptr);
 		if (!m_renderer)
 		{
 			return std::unexpected("Failed to create renderer: " + std::string(SDL_GetError()));
-		} 		
+		}
+
+		if (!SDL_SetRenderLogicalPresentation(m_renderer, virtualWidth, virtualHeight, SDL_LOGICAL_PRESENTATION_OVERSCAN))
+		{
+			std::string error = "Failed to set virtual resolution: " + std::string(SDL_GetError());
+
+			SDL_DestroyRenderer(m_renderer);
+			m_renderer = nullptr;
+			
+			return std::unexpected(error);
+		}
 
 		return true;
 	}
 
-	bool Renderer::RenderFrame(const Texture& texture, std::string* errorMessage)
+	void Renderer::RenderTexture(const Texture& texture, float x, float y)
 	{
-		if (!m_renderer)
-		{
-			*errorMessage = "Renderer is not initialized.";
-			return false;
-		}
+		float width, height;
+		SDL_GetTextureSize(texture.m_texture, &width, &height);
 
-		float width = 0.0f;
-		float height = 0.0f;
-
-		if (!SDL_GetTextureSize(texture.m_texture, &width, &height))
-		{
-			*errorMessage = "Failed to get texture size: " + std::string(SDL_GetError());
-			return false;
-		}
-
-		const SDL_FRect rectangle{ 100.0f, 100.0f, width, height };
-
-		if (!SDL_SetRenderDrawColor(m_renderer, 25, 25, 35, 255) ||
-			!SDL_RenderClear(m_renderer) ||
-			!SDL_RenderTexture(m_renderer, texture.m_texture, nullptr, &rectangle) ||
-			!SDL_RenderPresent(m_renderer))
-		{
-			*errorMessage = "Failed to draw frame: " +	std::string(SDL_GetError());
-			return false;
-		}
-
-		return true;
+		RenderTexture(texture, x, y, width, height);
 	}
 
+	void Renderer::RenderTexture(const Texture& texture, float x, float y, float width, float height)
+	{
+		SDL_FRect destRect{ x, y, width, height };
+		SDL_RenderTexture(m_renderer, texture.m_texture, nullptr, &destRect);
+	}
+
+	void Renderer::RenderTextureCover(const Texture& texture, float x, float y, float width, float height)
+	{
+		float textureWidth, textureHeight;
+		SDL_GetTextureSize(texture.m_texture, &textureWidth, &textureHeight);
+
+		const float scale = std::max(width / textureWidth, height / textureHeight);
+
+		const float scaledWidth = textureWidth * scale;
+		const float scaledHeight = textureHeight * scale;
+
+		SDL_FRect source
+		{
+			.x = (scaledWidth - width) / (2.0f * scale),
+			.y = (scaledHeight - height) / (2.0f * scale),
+			.w = width / scale,
+			.h = height / scale
+		};
+
+		SDL_FRect destRect{ x, y, width, height };
+
+		SDL_RenderTexture(m_renderer, texture.m_texture, &source, &destRect);
+	}
+	
 	void Renderer::BeginFrame()
 	{
-		SDL_SetRenderDrawColor(m_renderer, 25, 25, 35, 255);
+		SDL_SetRenderDrawColor(m_renderer, 25, 0, 0, 255);
 		SDL_RenderClear(m_renderer);
 	}
 

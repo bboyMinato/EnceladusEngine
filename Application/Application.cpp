@@ -6,6 +6,7 @@
 #include "Application.h"
 #include "Renderer.h"
 #include "AssetManager.h"
+#include "Game.h"
 #include <SDL3/SDL.h>
 #include <format>
 
@@ -46,7 +47,7 @@ namespace Enceladus
 		std::string error;
 
 		m_renderer = std::make_unique<Renderer>();
-		if (auto result = m_renderer->Initialize(m_window); !result)
+		if (auto result = m_renderer->Initialize(m_window, settings.virtualWidth, settings.virtualHeight); !result)
 		{
 			std::string error = std::format("Failed to initialize Renderer: {}", result.error());
 
@@ -56,6 +57,14 @@ namespace Enceladus
 
 		m_assetManager = std::make_unique<AssetManager>(*m_renderer);
         
+		m_game = std::make_unique<Game>();
+		if (auto result = m_game->Initialize(*m_assetManager); !result)
+		{
+			Shutdown();
+
+			return std::unexpected(result.error());
+		}
+		
         return std::expected<bool, std::string>(true);
     }
 
@@ -78,13 +87,15 @@ namespace Enceladus
 				}
             }
 
-			// TODO: Calculate delta time and update your game logic here
+			// TODO: Calculate delta time and update game logic
 
 			m_renderer->BeginFrame();
 
-			// TODO Render your scene here
+			m_game->Render(*m_renderer);
 
 			m_renderer->EndFrame();
+
+			SDL_Delay(16); // Delay to limit frame rate (approx. 60 FPS)
         }
 
         return std::expected<void, std::string>();
@@ -92,6 +103,7 @@ namespace Enceladus
 
     void Application::Shutdown()
     {
+		m_game.reset();
 		m_assetManager.reset();
 		m_renderer.reset();
 

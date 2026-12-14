@@ -159,4 +159,13 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+
+    <Target Name="CopyGameResources" AfterTargets="Build">
+    	<ItemGroup>
+    		<GameResource Include="$(MSBuildThisFileDirectory)..\Resources\**\*" />
+    	</ItemGroup>
+    	<Copy SourceFiles="@(GameResource)"
+    		  DestinationFiles="@(GameResource->'$(OutDir)Resources\%(RecursiveDir)%(Filename)%(Extension)')"
+    		  SkipUnchangedFiles="true" />
+    </Target>
 </Project>

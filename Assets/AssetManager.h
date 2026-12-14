@@ -1,9 +1,10 @@
 #pragma once
 #include "Renderer.h"
 #include "Texture.h"
-#include <unordered_map>
-#include <memory>
+#include "TextureEntry.h"
 #include <expected>
+#include <memory>
+#include <unordered_map>
 
 namespace Enceladus
 {
@@ -19,6 +20,6 @@ namespace Enceladus
 
 	private:
 		Renderer& m_renderer;
-		std::unordered_map<std::string, std::unique_ptr<Texture>> m_textures;
+		std::unordered_map<std::string, TextureEntry> m_textures;
 	};
 }

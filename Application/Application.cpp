@@ -65,6 +65,8 @@ namespace Enceladus
 			return std::unexpected(result.error());
 		}
 		
+		m_windowSettings = settings;
+
         return std::expected<bool, std::string>(true);
     }
 
@@ -91,7 +93,7 @@ namespace Enceladus
 
 			m_renderer->BeginFrame();
 
-			m_game->Render(*m_renderer);
+			m_game->Render(*m_renderer, m_windowSettings.virtualWidth, m_windowSettings.virtualHeight);
 
 			m_renderer->EndFrame();
 

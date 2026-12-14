@@ -33,7 +33,7 @@ namespace Enceladus
 			return std::unexpected("Failed to create renderer: " + std::string(SDL_GetError()));
 		}
 
-		if (!SDL_SetRenderLogicalPresentation(m_renderer, virtualWidth, virtualHeight, SDL_LOGICAL_PRESENTATION_OVERSCAN))
+		if (!SDL_SetRenderLogicalPresentation(m_renderer, virtualWidth, virtualHeight, SDL_LOGICAL_PRESENTATION_LETTERBOX))
 		{
 			std::string error = "Failed to set virtual resolution: " + std::string(SDL_GetError());
 
@@ -103,7 +103,14 @@ namespace Enceladus
 			return std::unexpected(errorMessage);
 		}
 
-		SDL_Texture* rawTexture = IMG_LoadTexture(m_renderer, filePath.c_str());
+		const char* basePath = SDL_GetBasePath();
+		if (!basePath)
+		{
+			return std::unexpected("Failed to locate application directory: " + std::string(SDL_GetError()));
+		}
+
+		const std::string fullPath = std::string(basePath) + filePath;
+		SDL_Texture* rawTexture = IMG_LoadTexture(m_renderer, fullPath.c_str());
 		if (!rawTexture)
 		{
 			std::string errorMessage = "Failed to load texture: " + std::string(SDL_GetError());

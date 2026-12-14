@@ -21,16 +21,18 @@ namespace Enceladus
 			return std::unexpected(textureResult.error());
 		}
 
+		auto test = assetManager.LoadTexture("enceladus_background", "Resources/backgrounds/Enceladus_background.png");
+
 		m_texture = *textureResult;
 
 		return {};
 	}
 
-	void Game::Render(Renderer& renderer)
+	void Game::Render(Renderer& renderer, int virtualWidth, int virtualHeight)
 	{
 		if (m_texture)
 		{
-			renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, 1920.0f, 1080.0f);
+			renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, static_cast<float>(virtualWidth), static_cast<float>(virtualHeight));
 		}
 	}
 }

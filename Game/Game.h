@@ -18,7 +18,7 @@ namespace Enceladus
 		Game& operator=(const Game&) = delete;
 
 		std::expected<void, std::string> Initialize(AssetManager& assetManager);
-		void Render(Renderer& renderer);
+		void Render(Renderer& renderer, int virtualWidth, int virtualHeight);
 
 	private:
 		Texture* m_texture{ nullptr };

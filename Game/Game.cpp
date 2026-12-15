@@ -26,8 +26,6 @@ namespace Enceladus
 			return std::unexpected(textureResult.error());
 		}
 
-		auto test = assetManager.LoadTexture("enceladus_background", "Resources/backgrounds/Enceladus_background.png");
-
 		m_texture = *textureResult;
 
 		return {};

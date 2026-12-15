@@ -35,9 +35,7 @@ namespace Enceladus
 
 		m_windowSettings = settings;
 
-        const SDL_WindowFlags windowFlags = SDL_WINDOW_RESIZABLE;
-
-		m_window = SDL_CreateWindow(settings.title.c_str(), settings.width, settings.height, windowFlags);
+		m_window = SDL_CreateWindow(settings.title.c_str(), settings.width, settings.height, SDL_WINDOW_FULLSCREEN);
         if (!m_window)
         {
 			std::string error = std::format("Failed to create SDL window: {}", SDL_GetError());
@@ -122,6 +120,17 @@ namespace Enceladus
                 {
                     isRunning = false;
                 }
+                else if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat &&
+                    event.key.key == SDLK_RETURN &&
+                    (event.key.mod & SDL_KMOD_ALT))
+                {
+                    const bool isFullscreen = (SDL_GetWindowFlags(m_window) & SDL_WINDOW_FULLSCREEN) != 0;
+
+                    if (!SDL_SetWindowFullscreen(m_window, !isFullscreen))
+                    {
+                        return std::unexpected("Failed to toggle fullscreen: " + std::string(SDL_GetError()));
+                    }
+                }
             }
 
             if (!isRunning)
@@ -142,7 +151,7 @@ namespace Enceladus
             }
         }
 
-        return std::expected<void, std::string>();
+        return {};
     }
 
     void Application::Shutdown()

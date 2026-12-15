@@ -83,27 +83,63 @@ namespace Enceladus
 			return std::unexpected("Renderer is not initialized.");
 		}
 
-		bool isRunning = true;
+        constexpr Uint64 targetFrameTimeNs = 1'000'000'000ULL / 60;
+
+        m_frameStats = {};
+        Uint64 previousFrameStart = 0;
+        double sampleSeconds = 0.0;
+        unsigned int sampleFrames = 0;
+        bool hasPreviousFrame = false;
+        bool isRunning = true;
+
         while (isRunning)
         {
-			SDL_Event event;
-            while (SDL_PollEvent(&event))
+            const Uint64 frameStart = SDL_GetTicksNS();
+
+            if (hasPreviousFrame)
             {
-				if (event.type == SDL_EVENT_QUIT)
-				{
-					isRunning = false;
-				}
+                const double deltaSeconds = static_cast<double>(frameStart - previousFrameStart) / 1'000'000'000.0;
+
+                m_frameStats.deltaTime = static_cast<float>(deltaSeconds);
+                sampleSeconds += deltaSeconds;
+                ++sampleFrames;
+
+                if (sampleSeconds >= 1.0)
+                {
+                    m_frameStats.fps = static_cast<float>(sampleFrames / sampleSeconds);
+                    sampleSeconds = 0.0;
+                    sampleFrames = 0;
+                }
             }
 
-			// TODO: Calculate delta time and update game logic
+            previousFrameStart = frameStart;
+            hasPreviousFrame = true;
 
-			m_renderer->BeginFrame();
+            SDL_Event event;
+            while (SDL_PollEvent(&event))
+            {
+                if (event.type == SDL_EVENT_QUIT)
+                {
+                    isRunning = false;
+                }
+            }
 
-			m_game->Render(*m_renderer);
+            if (!isRunning)
+            {
+                break;
+            }
 
-			m_renderer->EndFrame();
+            // TODO: Update game logic using m_frameStats.deltaTime.
 
-			SDL_Delay(16); // Delay to limit frame rate (approx. 60 FPS)
+            m_renderer->BeginFrame();
+            m_game->Render(*m_renderer);
+            m_renderer->EndFrame();
+
+            const Uint64 elapsed = SDL_GetTicksNS() - frameStart;
+            if (elapsed < targetFrameTimeNs)
+            {
+                SDL_DelayPrecise(targetFrameTimeNs - elapsed);
+            }
         }
 
         return std::expected<void, std::string>();

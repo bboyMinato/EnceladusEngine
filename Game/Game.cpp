@@ -37,8 +37,8 @@ namespace Enceladus
 	{
 		if (m_texture)
 		{
-			renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, static_cast<float>(m_appContext.windowSettings.width),
-										static_cast<float>(m_appContext.windowSettings.height));
+			renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, static_cast<float>(m_appContext.windowSettings.virtualWidth),
+										static_cast<float>(m_appContext.windowSettings.virtualHeight));
 		}
 	}
 }

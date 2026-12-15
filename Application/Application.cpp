@@ -33,6 +33,8 @@ namespace Enceladus
 
         m_isSDLInitialized = true;
 
+		m_windowSettings = settings;
+
         const SDL_WindowFlags windowFlags = SDL_WINDOW_RESIZABLE;
 
 		m_window = SDL_CreateWindow(settings.title.c_str(), settings.width, settings.height, windowFlags);
@@ -57,7 +59,13 @@ namespace Enceladus
 
 		m_assetManager = std::make_unique<AssetManager>(*m_renderer);
         
-		m_game = std::make_unique<Game>();
+		AppContext appContext
+		{ 
+			.frameStats = m_frameStats, 
+			.windowSettings = m_windowSettings 
+		};
+
+		m_game = std::make_unique<Game>(appContext);
 		if (auto result = m_game->Initialize(*m_assetManager); !result)
 		{
 			Shutdown();
@@ -65,8 +73,6 @@ namespace Enceladus
 			return std::unexpected(result.error());
 		}
 		
-		m_windowSettings = settings;
-
         return std::expected<bool, std::string>(true);
     }
 
@@ -93,7 +99,7 @@ namespace Enceladus
 
 			m_renderer->BeginFrame();
 
-			m_game->Render(*m_renderer, m_windowSettings.virtualWidth, m_windowSettings.virtualHeight);
+			m_game->Render(*m_renderer);
 
 			m_renderer->EndFrame();
 

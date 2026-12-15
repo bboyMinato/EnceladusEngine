@@ -9,6 +9,11 @@
 
 namespace Enceladus
 {
+	Game::Game(const AppContext& appContext)
+		: m_appContext(appContext)
+	{
+	}
+
 	Game::~Game()
 	{
 	}
@@ -28,11 +33,12 @@ namespace Enceladus
 		return {};
 	}
 
-	void Game::Render(Renderer& renderer, int virtualWidth, int virtualHeight)
+	void Game::Render(Renderer& renderer)
 	{
 		if (m_texture)
 		{
-			renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, static_cast<float>(virtualWidth), static_cast<float>(virtualHeight));
+			renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, static_cast<float>(m_appContext.windowSettings.width),
+										static_cast<float>(m_appContext.windowSettings.height));
 		}
 	}
 }

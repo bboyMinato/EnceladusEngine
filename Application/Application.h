@@ -24,7 +24,7 @@ namespace Enceladus
 		Application(const Application&) = delete;
 		Application& operator=(const Application&) = delete;
 
-		std::expected<bool, std::string> Initialize(const WindowSettings& settings);
+		std::expected<bool, std::string> Initialize(const WindowSettings& settings, Logger& logger);
 		std::expected<void, std::string> Run();
 
 	private:

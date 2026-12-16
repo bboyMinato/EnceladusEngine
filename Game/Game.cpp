@@ -20,13 +20,16 @@ namespace Enceladus
 
 	std::expected<void, std::string> Game::Initialize(AssetManager& assetManager)
 	{
-		auto textureResult = assetManager.LoadTexture("enceladus_background", "Resources/backgrounds/test_background.jpg");
+		constexpr const char* texturePath = "Resources/backgrounds/test_background.jpg";
+		auto textureResult = assetManager.LoadTexture("enceladus_background", texturePath);
 		if (!textureResult)
 		{
 			return std::unexpected(textureResult.error());
 		}
 
 		m_texture = *textureResult;
+
+		m_appContext.logger.LogInfo(std::string("Loaded background texture: ") + texturePath);
 
 		return {};
 	}

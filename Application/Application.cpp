@@ -19,7 +19,7 @@ namespace Enceladus
         Shutdown();
     }
 
-    std::expected<bool, std::string> Application::Initialize(const WindowSettings& settings)
+    std::expected<bool, std::string> Application::Initialize(const WindowSettings& settings, Logger& logger)
     {
 		if (m_isSDLInitialized)
 		{
@@ -60,16 +60,19 @@ namespace Enceladus
 		AppContext appContext
 		{ 
 			.frameStats = m_frameStats, 
-			.windowSettings = m_windowSettings 
+			.windowSettings = m_windowSettings,
+			.logger = logger
 		};
 
 		m_game = std::make_unique<Game>(appContext);
 		if (auto result = m_game->Initialize(*m_assetManager); !result)
 		{
 			Shutdown();
-
 			return std::unexpected(result.error());
 		}
+
+        logger.LogInfo(std::format("Window and renderer initialized (requested window {}x{}, virtual {}x{}).",
+            settings.width, settings.height, settings.virtualWidth, settings.virtualHeight));
 		
         return std::expected<bool, std::string>(true);
     }

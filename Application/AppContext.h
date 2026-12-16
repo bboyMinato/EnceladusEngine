@@ -1,5 +1,6 @@
 #pragma once
 #include "WindowSettings.h"
+#include "../Core/Logger.h"
 
 namespace Enceladus
 {
@@ -13,5 +14,6 @@ namespace Enceladus
 	{
 		const FrameStats& frameStats;
 		const WindowSettings& windowSettings;
+		Logger& logger;
 	};
 }

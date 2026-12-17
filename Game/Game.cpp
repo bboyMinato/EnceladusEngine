@@ -7,6 +7,8 @@
 #include "Renderer.h"
 #include "AssetManager.h"
 
+#include <print>
+
 namespace Enceladus
 {
 	Game::Game(const AppContext& appContext)
@@ -34,6 +36,11 @@ namespace Enceladus
 		return {};
 	}
 
+	void Game::Update(InputSystem& inputSystem, float deltaTime)
+	{
+		
+	}
+
 	void Game::Render(Renderer& renderer)
 	{
 		if (m_texture)
@@ -41,5 +48,5 @@ namespace Enceladus
 			renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, static_cast<float>(m_appContext.windowSettings.virtualWidth),
 										static_cast<float>(m_appContext.windowSettings.virtualHeight));
 		}
-	}
+	}	
 }

@@ -1,9 +1,10 @@
 #pragma once
-#include "WindowSettings.h"
-#include <string>
-#include <memory>
-#include <expected>
 #include "AppContext.h"
+#include "Input/InputSystem.h"
+#include "WindowSettings.h"
+#include <expected>
+#include <memory>
+#include <string>
 
 struct SDL_Window;
 struct SDL_Renderer;
@@ -14,6 +15,7 @@ namespace Enceladus
 	class AssetManager;
 	class Texture;
 	class Game;
+	class InputSystem;
 
 	class Application
 	{
@@ -36,6 +38,7 @@ namespace Enceladus
 		std::unique_ptr<AssetManager> m_assetManager;
 		WindowSettings m_windowSettings;
 		FrameStats m_frameStats;
+		InputSystem m_inputSystem;
 
 		std::unique_ptr<Game> m_game;
 		bool m_isSDLInitialized{ false };

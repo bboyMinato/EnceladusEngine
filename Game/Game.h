@@ -2,6 +2,7 @@
 #include <expected>
 #include <string>
 #include "../Application/AppContext.h"
+#include "../Application/Input/InputSystem.h"
 
 namespace Enceladus
 {
@@ -19,6 +20,7 @@ namespace Enceladus
 		Game& operator=(const Game&) = delete;
 
 		std::expected<void, std::string> Initialize(AssetManager& assetManager);
+		void Update(InputSystem& inputSystem, float deltaTime);
 		void Render(Renderer& renderer);
 
 	private:

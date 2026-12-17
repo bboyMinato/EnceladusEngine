@@ -2,11 +2,11 @@
 //
 
 #include "pch.h"
-#include "framework.h"
 #include "Application.h"
-#include "Renderer.h"
 #include "AssetManager.h"
 #include "Game.h"
+#include "Renderer.h"
+#include "framework.h"
 #include <SDL3/SDL.h>
 #include <format>
 
@@ -116,9 +116,13 @@ namespace Enceladus
             previousFrameStart = frameStart;
             hasPreviousFrame = true;
 
+			m_inputSystem.BeginFrame();
+
             SDL_Event event;
             while (SDL_PollEvent(&event))
             {
+				m_inputSystem.HandleEvent(event);
+
                 if (event.type == SDL_EVENT_QUIT)
                 {
                     isRunning = false;
@@ -130,7 +134,7 @@ namespace Enceladus
                     const bool isFullscreen = (SDL_GetWindowFlags(m_window) & SDL_WINDOW_FULLSCREEN) != 0;
 
                     if (!SDL_SetWindowFullscreen(m_window, !isFullscreen))
-                    {
+                    {                        
                         return std::unexpected("Failed to toggle fullscreen: " + std::string(SDL_GetError()));
                     }
                 }
@@ -141,7 +145,7 @@ namespace Enceladus
                 break;
             }
 
-            // TODO: Update game logic using m_frameStats.deltaTime.
+            m_game->Update(m_inputSystem, m_frameStats.deltaTime);
 
             m_renderer->BeginFrame();
             m_game->Render(*m_renderer);
@@ -162,7 +166,7 @@ namespace Enceladus
 		m_game.reset();
 		m_assetManager.reset();
 		m_renderer.reset();
-
+        
 		SDL_DestroyWindow(m_window);
 		m_window = nullptr;
 

@@ -149,6 +149,7 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="InputTests.h" />
     <ClInclude Include="LoggerTests.h" />
     <ClInclude Include="TextureTests.h" />
   </ItemGroup>

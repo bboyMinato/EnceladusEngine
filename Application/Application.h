@@ -1,6 +1,6 @@
 #pragma once
 #include "AppContext.h"
-#include "Input/InputSystem.h"
+#include "../Core/Input/InputSystem.h"
 #include "WindowSettings.h"
 #include <expected>
 #include <memory>

@@ -161,14 +161,13 @@
     <ClInclude Include="AppContext.h" />
     <ClInclude Include="Application.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="Input\InputSystem.h" />
-    <ClInclude Include="Input\Keys.h" />
+    <ClInclude Include="Input\SDLInput.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="WindowSettings.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Application.cpp" />
-    <ClCompile Include="Input\InputSystem.cpp" />
+    <ClCompile Include="Input\SDLInput.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -179,6 +178,9 @@
   <ItemGroup>
     <ProjectReference Include="..\Assets\Assets.vcxproj">
       <Project>{8edc7b89-7f8b-4867-be1e-8923ad0ba23d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Core\Core.vcxproj">
+      <Project>{0fe82746-d4c5-4a16-b271-4c64582544d5}</Project>
     </ProjectReference>
     <ProjectReference Include="..\Game\Game.vcxproj">
       <Project>{1728fe56-7171-44be-8907-8199d8b77a9c}</Project>

@@ -2,7 +2,7 @@
 #include <expected>
 #include <string>
 #include "../Application/AppContext.h"
-#include "../Application/Input/InputSystem.h"
+#include "../Core/Input/InputSystem.h"
 
 namespace Enceladus
 {

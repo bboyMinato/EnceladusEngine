@@ -1,7 +1,13 @@
 #include "TextureTests.h"
+#include "InputTests.h"
 
 int main()
 {
+	if (InputTests::Run() != EXIT_SUCCESS)
+	{
+		return EXIT_FAILURE;
+	}
+
 	if (!SDL_Init(SDL_INIT_VIDEO))
 	{
 		std::print("Failed to initialize SDL: {}\n", SDL_GetError());

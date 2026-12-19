@@ -7,6 +7,7 @@
 #include "Game.h"
 #include "Renderer.h"
 #include "framework.h"
+#include "Input/SDLInput.h"
 #include <SDL3/SDL.h>
 #include <format>
 
@@ -121,7 +122,10 @@ namespace Enceladus
             SDL_Event event;
             while (SDL_PollEvent(&event))
             {
-				m_inputSystem.HandleEvent(event);
+                if (auto result = HandleSDLInputEvent(m_inputSystem, event); !result)
+                {
+                    return std::unexpected("Failed to process input: " + result.error());
+                }
 
                 if (event.type == SDL_EVENT_QUIT)
                 {

@@ -1,5 +1,6 @@
 #pragma once
 #include <expected>
+#include <memory>
 #include <string>
 #include "../Application/AppContext.h"
 #include "../Core/Input/InputSystem.h"
@@ -8,7 +9,7 @@ namespace Enceladus
 {
 	class AssetManager;
 	class Renderer;
-	class Texture;
+	class Scene;
 
 	class Game
 	{
@@ -24,7 +25,7 @@ namespace Enceladus
 		void Render(Renderer& renderer);
 
 	private:
-		Texture* m_texture{ nullptr };
 		AppContext m_appContext;
+		std::unique_ptr<Scene> m_currentScene;
 	};
 }

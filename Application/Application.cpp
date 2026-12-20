@@ -122,18 +122,22 @@ namespace Enceladus
             SDL_Event event;
             while (SDL_PollEvent(&event))
             {
-                if (auto result = HandleSDLInputEvent(m_inputSystem, event); !result)
+                const bool fullscreenShortcut = event.type == SDL_EVENT_KEY_DOWN &&
+                    event.key.key == SDLK_RETURN && (event.key.mod & SDL_KMOD_ALT);
+
+                if (!fullscreenShortcut)
                 {
-                    return std::unexpected("Failed to process input: " + result.error());
+                    if (auto result = HandleSDLInputEvent(m_inputSystem, event); !result)
+                    {
+                        return std::unexpected("Failed to process input: " + result.error());
+                    }
                 }
 
                 if (event.type == SDL_EVENT_QUIT)
                 {
                     isRunning = false;
                 }
-                else if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat &&
-                    event.key.key == SDLK_RETURN &&
-                    (event.key.mod & SDL_KMOD_ALT))
+                else if (fullscreenShortcut && !event.key.repeat)
                 {
                     const bool isFullscreen = (SDL_GetWindowFlags(m_window) & SDL_WINDOW_FULLSCREEN) != 0;
 
@@ -149,7 +153,7 @@ namespace Enceladus
                 break;
             }
 
-            m_game->Update(m_inputSystem, m_frameStats.deltaTime);
+            m_game->Update(m_inputSystem, m_frameStats.deltaTime, *m_assetManager);
 
             m_renderer->BeginFrame();
             m_game->Render(*m_renderer);

@@ -1,9 +1,15 @@
 #include "TextureTests.h"
 #include "InputTests.h"
+#include "SceneTests.h"
 
 int main()
 {
 	if (InputTests::Run() != EXIT_SUCCESS)
+	{
+		return EXIT_FAILURE;
+	}
+
+	if (SceneTests::Run() != EXIT_SUCCESS)
 	{
 		return EXIT_FAILURE;
 	}

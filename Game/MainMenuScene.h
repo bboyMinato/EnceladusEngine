@@ -13,7 +13,7 @@ namespace Enceladus
 		explicit MainMenuScene(const AppContext& appContext);
 		
 		std::expected<void, std::string> Initialize(AssetManager& assetManager) override;
-		void Update(InputSystem& inputSystem, float deltaTime) override;
+		std::unique_ptr<Scene> Update(InputSystem& inputSystem, float deltaTime) override;
 		void Render(Renderer& renderer) override;
 
 	private:

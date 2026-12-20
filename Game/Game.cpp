@@ -24,25 +24,19 @@ namespace Enceladus
 
 	std::expected<void, std::string> Game::Initialize(AssetManager& assetManager)
 	{
-		auto scene = std::make_unique<MainMenuScene>(m_appContext);
-
-		if (auto result = scene->Initialize(assetManager); !result)
-		{
-			return std::unexpected(result.error());
-		}
-
-		m_currentScene = std::move(scene);
-
-		return {};
+		return m_sceneManager.ChangeScene(std::make_unique<MainMenuScene>(m_appContext), assetManager);
 	}
 
-	void Game::Update(InputSystem& inputSystem, float deltaTime)
+	void Game::Update(InputSystem& inputSystem, float deltaTime, AssetManager& assetManager)
 	{
-		m_currentScene->Update(inputSystem, deltaTime);
+		if (auto result = m_sceneManager.Update(inputSystem, deltaTime, assetManager); !result)
+		{
+			m_appContext.logger.LogError("Scene update failed: " + result.error());
+		}
 	}
 
 	void Game::Render(Renderer& renderer)
 	{
-		m_currentScene->Render(renderer);
+		m_sceneManager.Render(renderer);
 	}	
 }

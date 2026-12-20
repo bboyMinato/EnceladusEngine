@@ -1,7 +1,9 @@
 #include "pch.h"
 #include "AssetManager.h"
+#include "GameplayScene.h"
 #include "MainMenuScene.h"
 #include "Renderer.h"
+#include "../Core/Input/InputSystem.h"
 
 namespace Enceladus
 {
@@ -26,8 +28,14 @@ namespace Enceladus
         return {};
     }
 
-    void MainMenuScene::Update(InputSystem& inputSystem, float deltaTime)
+    std::unique_ptr<Scene> MainMenuScene::Update(InputSystem& inputSystem, float /*deltaTime*/)
     {
+        if (inputSystem.WasKeyPressed(Key::Enter))
+        {
+            return std::make_unique<GameplayScene>(m_appContext);
+        }
+
+        return nullptr;
     }
 
     void MainMenuScene::Render(Renderer& renderer)

@@ -151,6 +151,7 @@
   <ItemGroup>
     <ClInclude Include="InputTests.h" />
     <ClInclude Include="LoggerTests.h" />
+    <ClInclude Include="SceneTests.h" />
     <ClInclude Include="TextureTests.h" />
   </ItemGroup>
   <ItemGroup>
@@ -159,6 +160,9 @@
     </ProjectReference>
     <ProjectReference Include="..\Core\Core.vcxproj">
       <Project>{0fe82746-d4c5-4a16-b271-4c64582544d5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Game\Game.vcxproj">
+      <Project>{1728fe56-7171-44be-8907-8199d8b77a9c}</Project>
     </ProjectReference>
     <ProjectReference Include="..\Renderer\Renderer.vcxproj">
       <Project>{ebdaf3c5-57a2-4e4f-955f-e0a9e074f2f1}</Project>

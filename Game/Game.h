@@ -2,6 +2,7 @@
 #include <expected>
 #include <memory>
 #include <string>
+#include "SceneManager.h"
 #include "../Application/AppContext.h"
 #include "../Core/Input/InputSystem.h"
 
@@ -9,7 +10,6 @@ namespace Enceladus
 {
 	class AssetManager;
 	class Renderer;
-	class Scene;
 
 	class Game
 	{
@@ -21,11 +21,11 @@ namespace Enceladus
 		Game& operator=(const Game&) = delete;
 
 		std::expected<void, std::string> Initialize(AssetManager& assetManager);
-		void Update(InputSystem& inputSystem, float deltaTime);
+		void Update(InputSystem& inputSystem, float deltaTime, AssetManager& assetManager);
 		void Render(Renderer& renderer);
 
 	private:
 		AppContext m_appContext;
-		std::unique_ptr<Scene> m_currentScene;
+		SceneManager m_sceneManager;
 	};
 }

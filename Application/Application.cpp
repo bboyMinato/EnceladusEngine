@@ -65,8 +65,8 @@ namespace Enceladus
 			.logger = logger
 		};
 
-		m_game = std::make_unique<Game>(appContext);
-		if (auto result = m_game->Initialize(*m_assetManager); !result)
+        m_game = std::make_unique<Game>(appContext, *m_assetManager);
+        if (auto result = m_game->Initialize(); !result)
 		{
 			Shutdown();
 			return std::unexpected(result.error());
@@ -153,7 +153,7 @@ namespace Enceladus
                 break;
             }
 
-            m_game->Update(m_inputSystem, m_frameStats.deltaTime, *m_assetManager);
+            m_game->Update(m_inputSystem, m_frameStats.deltaTime);
 
             m_renderer->BeginFrame();
             m_game->Render(*m_renderer);

@@ -14,18 +14,19 @@ namespace Enceladus
 	class Game
 	{
 	public:
-		explicit Game(const AppContext& appContext);
+		Game(const AppContext& appContext, AssetManager& assetManager);
 		~Game();
 
 		Game(const Game&) = delete;
 		Game& operator=(const Game&) = delete;
 
-		std::expected<void, std::string> Initialize(AssetManager& assetManager);
-		void Update(InputSystem& inputSystem, float deltaTime, AssetManager& assetManager);
+		std::expected<void, std::string> Initialize();
+		void Update(InputSystem& inputSystem, float deltaTime);
 		void Render(Renderer& renderer);
 
 	private:
 		AppContext m_appContext;
+		AssetManager& m_assetManager;
 		SceneManager m_sceneManager;
 	};
 }

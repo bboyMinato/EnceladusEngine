@@ -13,8 +13,8 @@
 
 namespace Enceladus
 {
-	Game::Game(const AppContext& appContext)
-		: m_appContext(appContext)
+	Game::Game(const AppContext& appContext, AssetManager& assetManager)
+		: m_appContext(appContext), m_assetManager(assetManager)
 	{
 	}
 
@@ -22,14 +22,14 @@ namespace Enceladus
 	{
 	}
 
-	std::expected<void, std::string> Game::Initialize(AssetManager& assetManager)
+	std::expected<void, std::string> Game::Initialize()
 	{
-		return m_sceneManager.ChangeScene(std::make_unique<MainMenuScene>(m_appContext), assetManager);
+		return m_sceneManager.ChangeScene(std::make_unique<MainMenuScene>(m_appContext), m_assetManager);
 	}
 
-	void Game::Update(InputSystem& inputSystem, float deltaTime, AssetManager& assetManager)
+	void Game::Update(InputSystem& inputSystem, float deltaTime)
 	{
-		if (auto result = m_sceneManager.Update(inputSystem, deltaTime, assetManager); !result)
+		if (auto result = m_sceneManager.Update(inputSystem, deltaTime, m_assetManager); !result)
 		{
 			m_appContext.logger.LogError("Scene update failed: " + result.error());
 		}

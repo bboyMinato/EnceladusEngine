@@ -57,13 +57,35 @@ namespace Enceladus
 		return {};
 	}
 	
-	std::unique_ptr<Scene> GameplayScene::Update(InputSystem& inputSystem, float /*deltaTime*/)
+	std::unique_ptr<Scene> GameplayScene::Update(InputSystem& inputSystem, float deltaTime)
 	{
+		TransformComponent* transform = m_world.GetTransform(m_playerEntity);
+
 		if (inputSystem.WasKeyPressed(Key::Escape))
 		{
 			return std::make_unique<MainMenuScene>(m_appContext);
 		}
 
+		if (transform)
+		{
+			if (inputSystem.IsKeyPressed(Key::W))
+			{
+				transform->y -= 5.0f * deltaTime;
+			}
+			if (inputSystem.IsKeyPressed(Key::S))
+			{
+				transform->y += 5.0f * deltaTime;
+			}
+			if (inputSystem.IsKeyPressed(Key::A))
+			{
+				transform->x -= 5.0f * deltaTime;
+			}
+			if (inputSystem.IsKeyPressed(Key::D))
+			{
+				transform->x += 5.0f * deltaTime;
+			}
+		}
+		
 		return nullptr;
 	}
 	

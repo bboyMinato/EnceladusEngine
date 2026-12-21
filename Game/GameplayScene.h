@@ -2,6 +2,7 @@
 
 #include "Scene.h"
 #include "../Application/AppContext.h"
+#include "../Core/World.h"
 
 namespace Enceladus
 {
@@ -19,5 +20,8 @@ namespace Enceladus
 	private:
 		AppContext m_appContext;
 		Texture* m_texture{ nullptr }; // Owned by asset manager
+
+		World m_world;
+		Entity m_playerEntity{ 0 };	
 	};
 }

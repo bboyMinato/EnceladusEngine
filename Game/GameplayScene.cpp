@@ -4,6 +4,8 @@
 #include "MainMenuScene.h"
 #include "Renderer.h"
 #include "../Core/Input/InputSystem.h"
+#include <TransformComponent.h>
+#include <SpriteComponent.h>
 
 namespace Enceladus
 {
@@ -25,6 +27,33 @@ namespace Enceladus
 		m_texture = *textureResult;
 		m_appContext.logger.LogInfo(std::string("Loaded background texture: ") + texturePath);
 	
+		auto player = m_world.CreateEntity();
+		if (!player)
+		{
+			return std::unexpected(player.error());
+		}
+
+		TransformComponent playerTransform{ 100.0f, 100.0f };
+		if (auto result = m_world.AddTransform(*player, playerTransform); !result)
+		{
+			return std::unexpected(result.error());
+		}
+
+		auto playerTextureResult = assetManager.LoadTexture("player_texture", "Resources/sprites/pickup_sprite.png");
+		if (!playerTextureResult)
+		{
+			return std::unexpected(playerTextureResult.error());
+		}
+
+		SpriteComponent playerSprite{ *playerTextureResult, 64.0f, 64.0f };
+
+		if (auto result = m_world.AddSprite(*player, playerSprite); !result)
+		{
+			return std::unexpected(result.error());
+		}
+
+		m_playerEntity = *player;
+
 		return {};
 	}
 	
@@ -44,6 +73,20 @@ namespace Enceladus
 		{
 			renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, static_cast<float>(m_appContext.windowSettings.virtualWidth),
 																static_cast<float>(m_appContext.windowSettings.virtualHeight));
+		}
+
+		TransformComponent* transform = m_world.GetTransform(m_playerEntity);
+		SpriteComponent* sprite = m_world.GetSprite(m_playerEntity);
+
+		if (transform && sprite && sprite->texture)
+		{
+			renderer.RenderTexture(
+				*sprite->texture,
+				transform->x,
+				transform->y,
+				sprite->width,
+				sprite->height
+			);
 		}
 	}
 }

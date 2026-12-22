@@ -34,7 +34,7 @@ namespace Enceladus
 		}
 
 		TransformComponent playerTransform{ 100.0f, 100.0f };
-		if (auto result = m_world.AddTransform(*player, playerTransform); !result)
+		if (auto result = m_world.AddComponent(*player, playerTransform); !result)
 		{
 			return std::unexpected(result.error());
 		}
@@ -47,7 +47,7 @@ namespace Enceladus
 
 		SpriteComponent playerSprite{ *playerTextureResult, 64.0f, 64.0f };
 
-		if (auto result = m_world.AddSprite(*player, playerSprite); !result)
+		if (auto result = m_world.AddComponent(*player, playerSprite); !result)
 		{
 			return std::unexpected(result.error());
 		}
@@ -59,7 +59,7 @@ namespace Enceladus
 	
 	std::unique_ptr<Scene> GameplayScene::Update(InputSystem& inputSystem, float deltaTime)
 	{
-		TransformComponent* transform = m_world.GetTransform(m_playerEntity);
+		TransformComponent* transform = m_world.GetComponent<TransformComponent>(m_playerEntity);
 
 		if (inputSystem.WasKeyPressed(Key::Escape))
 		{
@@ -70,19 +70,19 @@ namespace Enceladus
 		{
 			if (inputSystem.IsKeyPressed(Key::W))
 			{
-				transform->y -= 5.0f * deltaTime;
+				transform->y -= 100.0f * deltaTime;
 			}
 			if (inputSystem.IsKeyPressed(Key::S))
 			{
-				transform->y += 5.0f * deltaTime;
+				transform->y += 100.0f * deltaTime;
 			}
 			if (inputSystem.IsKeyPressed(Key::A))
 			{
-				transform->x -= 5.0f * deltaTime;
+				transform->x -= 100.0f * deltaTime;
 			}
 			if (inputSystem.IsKeyPressed(Key::D))
 			{
-				transform->x += 5.0f * deltaTime;
+				transform->x += 100.0f * deltaTime;
 			}
 		}
 		
@@ -97,8 +97,8 @@ namespace Enceladus
 																static_cast<float>(m_appContext.windowSettings.virtualHeight));
 		}
 
-		TransformComponent* transform = m_world.GetTransform(m_playerEntity);
-		SpriteComponent* sprite = m_world.GetSprite(m_playerEntity);
+		TransformComponent* transform = m_world.GetComponent<TransformComponent>(m_playerEntity);
+		SpriteComponent* sprite = m_world.GetComponent<SpriteComponent>(m_playerEntity);
 
 		if (transform && sprite && sprite->texture)
 		{

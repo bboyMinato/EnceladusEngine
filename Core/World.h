@@ -6,8 +6,9 @@
 #include <limits>
 #include <string>
 #include <unordered_map>
-#include "TransformComponent.h"
-#include "SpriteComponent.h"
+#include <utility>
+#include "ComponentRegistry.h"
+#include "ComponentValidation.h"
 
 namespace Enceladus
 {
@@ -18,7 +19,7 @@ namespace Enceladus
 
 		World(const World&) = delete;
 		World& operator=(const World&) = delete;
-
+		
 		[[nodiscard]] std::expected<Entity, std::string> CreateEntity()
 		{
 			if (m_nextEntityId == std::numeric_limits<std::uint64_t>::max())
@@ -26,56 +27,40 @@ namespace Enceladus
 				return std::unexpected("Maximum number of entities reached.");
 			}
 
-			return Entity{ ++m_nextEntityId };			
+			return Entity{ ++m_nextEntityId };
 		}
 
-		[[nodiscard]] std::expected<void, std::string> AddTransform(Entity entity, TransformComponent transform)
+		template<typename TComponent>
+		[[nodiscard]] std::expected<void, std::string> AddComponent(Entity entity, TComponent component)
 		{
 			if (!IsValid(entity))
 			{
 				return std::unexpected("Invalid entity.");
 			}
 
-			const auto [it, inserted] = m_transforms.try_emplace(entity.id, transform);
-			if (!inserted)
+			if (auto result = ComponentValidation<TComponent>::Validate(component); !result)
 			{
-				return std::unexpected("Entity already has a Transform.");
+				return std::unexpected(result.error());
+			}
+
+			if (!m_componentRegistry.AddComponent<TComponent>(entity, std::move(component)))
+			{
+				return std::unexpected("Entity already has this component.");
 			}
 
 			return {};
 		}
 
-		[[nodiscard]] TransformComponent* GetTransform(Entity entity)
+		template<typename TComponent>
+		[[nodiscard]] TComponent* GetComponent(Entity entity)
 		{
-			const auto it = m_transforms.find(entity.id);
-			return it != m_transforms.end() ? &it->second : nullptr;
+			return m_componentRegistry.GetComponent<TComponent>(entity);
 		}
 
-		[[nodiscard]] std::expected<void, std::string> AddSprite(Entity entity, SpriteComponent sprite)
+		template<typename TComponent>
+		[[nodiscard]] const TComponent* GetComponent(Entity entity) const
 		{
-			if (!IsValid(entity))
-			{
-				return std::unexpected("Invalid entity.");
-			}
-
-			if (!sprite.texture || sprite.width <= 0.0f || sprite.height <= 0.0f)
-			{
-				return std::unexpected("Sprite requires a texture and positive dimensions.");
-			}
-
-			const auto [it, inserted] = m_sprites.try_emplace(entity.id, sprite);
-			if (!inserted)
-			{
-				return std::unexpected("Entity already has a Sprite.");
-			}
-
-			return {};
-		}
-
-		[[nodiscard]] SpriteComponent* GetSprite(Entity entity)
-		{
-			const auto it = m_sprites.find(entity.id);
-			return it != m_sprites.end() ? &it->second : nullptr;
+			return m_componentRegistry.GetComponent<TComponent>(entity);
 		}
 
 	private:
@@ -85,7 +70,6 @@ namespace Enceladus
 		}
 
 		std::uint64_t m_nextEntityId{ 0 };
-		std::unordered_map<std::uint64_t, TransformComponent> m_transforms;
-		std::unordered_map<std::uint64_t, SpriteComponent> m_sprites;
+		ComponentRegistry m_componentRegistry;
 	};
 }

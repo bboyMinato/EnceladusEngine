@@ -63,6 +63,12 @@ namespace Enceladus
 			return m_componentRegistry.GetComponent<TComponent>(entity);
 		}
 
+		template<typename TFirst, typename... TRest, typename TFunc>
+		void ForEach(TFunc&& func) const
+		{
+			m_componentRegistry.ForEach<TFirst, TRest...>(std::forward<TFunc>(func));
+		}
+
 	private:
 		[[nodiscard]] bool IsValid(Entity entity) const
 		{

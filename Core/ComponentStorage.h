@@ -54,6 +54,16 @@ namespace Enceladus
 			m_components.erase(entity.id);
 		}
 
+
+		template<typename TFunc>
+		void ForEach(TFunc&& func) const
+		{
+			for (const auto& [id, component] : m_components)
+			{
+				func(Entity{ id }, component);
+			}
+		}
+
 	private:
 		std::unordered_map<std::uint64_t, TComponent> m_components;
 	};

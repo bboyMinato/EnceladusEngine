@@ -1,9 +1,10 @@
 #include "pch.h"
+#include "../Core/Input/InputSystem.h"
 #include "AssetManager.h"
 #include "GameplayScene.h"
 #include "MainMenuScene.h"
+#include "RenderSystem.h"
 #include "Renderer.h"
-#include "../Core/Input/InputSystem.h"
 
 namespace Enceladus
 {
@@ -23,7 +24,6 @@ namespace Enceladus
         }
 
         m_texture = *textureResult;
-        m_appContext.logger.LogInfo(std::string("Loaded background texture: ") + texturePath);
 
         return {};
     }
@@ -42,7 +42,7 @@ namespace Enceladus
     {
         if (m_texture)
         {
-            renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, static_cast<float>(m_appContext.windowSettings.virtualWidth),
+            RenderSystem::RenderBackground(renderer, m_texture, static_cast<float>(m_appContext.windowSettings.virtualWidth),
                                                                 static_cast<float>(m_appContext.windowSettings.virtualHeight));
         }
     }

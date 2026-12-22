@@ -3,6 +3,7 @@
 #include "ComponentStorage.h"
 
 #include <memory>
+#include <tuple>
 #include <type_traits>
 #include <typeindex>
 #include <typeinfo>
@@ -65,6 +66,34 @@ namespace Enceladus
             const auto& storage = static_cast<const ComponentStorage<TComponent>&>(*it->second);
 
             return storage.GetComponent(entity);
+        }
+
+        template<typename TFirst, typename... TRest, typename TFunc>
+        void ForEach(TFunc&& func) const
+        {
+            static_assert(std::is_same_v<TFirst, std::remove_cvref_t<TFirst>>,
+                "Component types must not have const, volatile, or reference qualifiers.");
+
+            const auto it = m_storages.find(std::type_index(typeid(TFirst)));
+            if (it == m_storages.end())
+            {
+                return;
+            }
+
+            const auto& firstStorage =  static_cast<const ComponentStorage<TFirst>&>(*it->second);
+
+            firstStorage.ForEach([&](Entity entity, const TFirst& first)
+                {
+                    const auto remaining = std::make_tuple(GetComponent<TRest>(entity)...);
+
+                    std::apply([&](const auto*... components)
+                        {
+                            if (((components != nullptr) && ...))
+                            {
+                                func(entity, first, *components...);
+                            }
+                        }, remaining);
+                });
         }
 
     private:

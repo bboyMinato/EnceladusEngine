@@ -1,11 +1,12 @@
 #include "pch.h"
-#include "GameplayScene.h"
 #include "AssetManager.h"
+#include "GameplayScene.h"
 #include "MainMenuScene.h"
+#include "RenderSystem.h"
 #include "Renderer.h"
-#include "../Core/Input/InputSystem.h"
-#include <TransformComponent.h>
+#include <Input/InputSystem.h>
 #include <SpriteComponent.h>
+#include <TransformComponent.h>
 
 namespace Enceladus
 {
@@ -25,7 +26,6 @@ namespace Enceladus
 		}
 		
 		m_texture = *textureResult;
-		m_appContext.logger.LogInfo(std::string("Loaded background texture: ") + texturePath);
 	
 		auto player = m_world.CreateEntity();
 		if (!player)
@@ -91,24 +91,9 @@ namespace Enceladus
 	
 	void GameplayScene::Render(Renderer& renderer)
 	{
-		if (m_texture)
-		{
-			renderer.RenderTextureCover(*m_texture, 0.0f, 0.0f, static_cast<float>(m_appContext.windowSettings.virtualWidth),
-																static_cast<float>(m_appContext.windowSettings.virtualHeight));
-		}
-
-		TransformComponent* transform = m_world.GetComponent<TransformComponent>(m_playerEntity);
-		SpriteComponent* sprite = m_world.GetComponent<SpriteComponent>(m_playerEntity);
-
-		if (transform && sprite && sprite->texture)
-		{
-			renderer.RenderTexture(
-				*sprite->texture,
-				transform->x,
-				transform->y,
-				sprite->width,
-				sprite->height
-			);
-		}
+		RenderSystem::RenderBackground(renderer, m_texture, static_cast<float>(m_appContext.windowSettings.virtualWidth),
+															static_cast<float>(m_appContext.windowSettings.virtualHeight));
+	
+		RenderSystem::RenderEntitySprites(m_world, renderer);
 	}
 }

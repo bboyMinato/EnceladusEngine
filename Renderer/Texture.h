@@ -1,4 +1,5 @@
 #pragma once
+#include <expected>
 #include <memory>
 #include <string>
 
@@ -10,6 +11,12 @@ namespace Enceladus
 {
 	class Renderer;
 
+	struct TextureSize
+	{
+		float width{};
+		float height{};
+	};
+
 	class Texture
 	{
 	public:
@@ -17,6 +24,8 @@ namespace Enceladus
 
 		Texture(const Texture&) = delete;
 		Texture& operator=(const Texture&) = delete;
+		
+		[[nodiscard]] std::expected<TextureSize, std::string> GetSize() const;
 
 	private:
 		friend class Renderer;

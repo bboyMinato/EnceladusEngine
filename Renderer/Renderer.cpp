@@ -60,6 +60,14 @@ namespace Enceladus
 		SDL_RenderTexture(m_renderer, texture.m_texture, nullptr, &destRect);
 	}
 
+	void Renderer::RenderTexture(const Texture& texture, const Rect& sourceRect, const Rect& destRect)
+	{
+		const SDL_FRect src{ sourceRect.x, sourceRect.y, sourceRect.width, sourceRect.height };
+		const SDL_FRect dst{destRect.x, destRect.y, destRect.width, destRect.height	};
+
+		SDL_RenderTexture(m_renderer, texture.m_texture, &src, &dst);
+	}
+
 	void Renderer::RenderTextureCover(const Texture& texture, float x, float y, float width, float height)
 	{
 		float textureWidth, textureHeight;

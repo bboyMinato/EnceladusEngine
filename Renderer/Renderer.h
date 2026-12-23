@@ -12,6 +12,14 @@ namespace Enceladus
 	class Texture;
 	class AssetManager;
 
+	struct Rect 
+	{
+		float x{};
+		float y{};
+		float width{};
+		float height{};
+	};
+
 	class Renderer
 	{
 	public:
@@ -24,6 +32,7 @@ namespace Enceladus
 		std::expected<bool, std::string> Initialize(SDL_Window* window, int virtualWidth, int virtualHeight);
 		void RenderTexture(const Texture& texture, float x, float y);
 		void RenderTexture(const Texture& texture, float x, float y, float width, float height);
+		void RenderTexture(const Texture& texture, const Rect& sourceRect, const Rect& destRect);
 		void RenderTextureCover(const Texture& texture, float x, float y, float width, float height);
 
 		void BeginFrame();

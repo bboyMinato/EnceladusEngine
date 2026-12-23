@@ -1,10 +1,12 @@
 #include "pch.h"
+#include "AnimationSystem.h"
 #include "AssetManager.h"
 #include "GameplayScene.h"
 #include "MainMenuScene.h"
 #include "MovementSystem.h"
 #include "RenderSystem.h"
 #include "Renderer.h"
+#include <AnimationComponent.h>
 #include <Input/InputSystem.h>
 #include <MovementComponent.h>
 #include <SpriteComponent.h>
@@ -35,19 +37,19 @@ namespace Enceladus
 			return std::unexpected(player.error());
 		}
 
-		TransformComponent playerTransform{ .position = { 100.0f, 100.0f } };
+		TransformComponent playerTransform{ .position = { 500.0f, 500.0f } };
 		if (auto result = m_world.AddComponent(*player, playerTransform); !result)
 		{
 			return std::unexpected(result.error());
 		}
 
-		auto playerTextureResult = assetManager.LoadTexture("player_texture", "Resources/sprites/pickup_sprite.png");
+		auto playerTextureResult = assetManager.LoadTexture("player_texture", "Resources/sprites/witch_idle.png");
 		if (!playerTextureResult)
 		{
 			return std::unexpected(playerTextureResult.error());
 		}
 
-		SpriteComponent playerSprite{ *playerTextureResult, 64.0f, 64.0f };
+		SpriteComponent playerSprite{ *playerTextureResult, 480.0f, 480.0f };
 
 		if (auto result = m_world.AddComponent(*player, playerSprite); !result)
 		{
@@ -59,8 +61,23 @@ namespace Enceladus
 			return std::unexpected(result.error());
 		}
 
-		m_playerEntity = *player;
+		AnimationComponent playerAnimation
+		{ 
+			.frameWidth = 480,
+			.frameHeight = 480,
+			.columns = 5,
+			.firstFrame = 0, 
+			.frameCount = 14,
+			.currentFrame = 0
+		};
 
+		if (auto result = m_world.AddComponent(*player, playerAnimation); !result)
+		{
+			return std::unexpected(result.error());
+		}
+
+		m_playerEntity = *player;
+				
 		return {};
 	}
 	
@@ -73,6 +90,11 @@ namespace Enceladus
 
 		MovementSystem::Update(m_world, m_playerEntity, inputSystem, deltaTime);
 		
+		if (auto result = AnimationSystem::Update(m_world, m_playerEntity, deltaTime); !result)
+		{
+			m_appContext.logger.LogError(result.error());
+		}
+
 		return nullptr;
 	}
 	

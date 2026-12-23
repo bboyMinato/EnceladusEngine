@@ -154,6 +154,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="AnimationComponent.h" />
     <ClInclude Include="ComponentRegistry.h" />
     <ClInclude Include="ComponentStorage.h" />
     <ClInclude Include="ComponentValidation.h" />

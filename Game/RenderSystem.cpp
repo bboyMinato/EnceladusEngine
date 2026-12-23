@@ -28,8 +28,8 @@ namespace Enceladus
                 {
                     renderer.RenderTexture(
                         *sprite.texture,
-                        transform.x,
-                        transform.y,
+                        transform.position.x,
+                        transform.position.y,
                         sprite.width,
                         sprite.height);
                 }

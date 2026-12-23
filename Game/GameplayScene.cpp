@@ -2,9 +2,11 @@
 #include "AssetManager.h"
 #include "GameplayScene.h"
 #include "MainMenuScene.h"
+#include "MovementSystem.h"
 #include "RenderSystem.h"
 #include "Renderer.h"
 #include <Input/InputSystem.h>
+#include <MovementComponent.h>
 #include <SpriteComponent.h>
 #include <TransformComponent.h>
 
@@ -33,7 +35,7 @@ namespace Enceladus
 			return std::unexpected(player.error());
 		}
 
-		TransformComponent playerTransform{ 100.0f, 100.0f };
+		TransformComponent playerTransform{ .position = { 100.0f, 100.0f } };
 		if (auto result = m_world.AddComponent(*player, playerTransform); !result)
 		{
 			return std::unexpected(result.error());
@@ -52,6 +54,11 @@ namespace Enceladus
 			return std::unexpected(result.error());
 		}
 
+		if (auto result = m_world.AddComponent(*player, MovementComponent{}); !result)
+		{
+			return std::unexpected(result.error());
+		}
+
 		m_playerEntity = *player;
 
 		return {};
@@ -59,32 +66,12 @@ namespace Enceladus
 	
 	std::unique_ptr<Scene> GameplayScene::Update(InputSystem& inputSystem, float deltaTime)
 	{
-		TransformComponent* transform = m_world.GetComponent<TransformComponent>(m_playerEntity);
-
 		if (inputSystem.WasKeyPressed(Key::Escape))
 		{
 			return std::make_unique<MainMenuScene>(m_appContext);
 		}
 
-		if (transform)
-		{
-			if (inputSystem.IsKeyPressed(Key::W))
-			{
-				transform->y -= 100.0f * deltaTime;
-			}
-			if (inputSystem.IsKeyPressed(Key::S))
-			{
-				transform->y += 100.0f * deltaTime;
-			}
-			if (inputSystem.IsKeyPressed(Key::A))
-			{
-				transform->x -= 100.0f * deltaTime;
-			}
-			if (inputSystem.IsKeyPressed(Key::D))
-			{
-				transform->x += 100.0f * deltaTime;
-			}
-		}
+		MovementSystem::Update(m_world, m_playerEntity, inputSystem, deltaTime);
 		
 		return nullptr;
 	}

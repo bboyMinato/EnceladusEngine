@@ -162,6 +162,8 @@
     <ClInclude Include="Input\InputSystem.h" />
     <ClInclude Include="Input\Keys.h" />
     <ClInclude Include="Logger.h" />
+    <ClInclude Include="Vector2.h" />
+    <ClInclude Include="MovementComponent.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="SpriteComponent.h" />
     <ClInclude Include="TransformComponent.h" />

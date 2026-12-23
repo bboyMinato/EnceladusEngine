@@ -22,6 +22,9 @@
     <Filter Include="Header Files\ECS\Components">
       <UniqueIdentifier>{0fb34f62-f863-4a35-9449-55878306adb3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Utility">
+      <UniqueIdentifier>{680574e9-9b45-41d1-a74e-ec60e28c0f20}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -59,6 +62,12 @@
     </ClInclude>
     <ClInclude Include="ComponentValidation.h">
       <Filter>Header Files\ECS\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="MovementComponent.h">
+      <Filter>Header Files\ECS\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Vector2.h">
+      <Filter>Header Files\Utility</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
